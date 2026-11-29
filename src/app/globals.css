@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-paper: #f8f8f6;
+  --color-ink: #171717;
+  /* В ТЗ было #777777: контраст 4,2:1. #6f6f6f даёт 4,7:1 и проходит WCAG AA. */
+  --color-muted: #6f6f6f;
+  --color-line: #e8e8e5;
+  --color-accent: #333333;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Типографическая шкала */
+  .text-display {
+    font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.5rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .text-title {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .text-heading {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .text-lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  /* Ссылка отдельной строкой: увеличенная область нажатия */
+  .link-block {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-ink);
+    border-radius: 2px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.625rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+  .button:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  /* Строка «подпись слева, содержимое справа» */
+  .split {
+    display: grid;
+    gap: 1.25rem;
+    border-top: 1px solid var(--color-line);
+    padding-block: 3rem;
+  }
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: 4fr 8fr;
+      gap: 2.5rem;
+      padding-block: 4.5rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
