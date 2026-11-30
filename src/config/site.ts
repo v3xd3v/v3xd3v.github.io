@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "nickname",
 
   /** Адрес сайта задаётся переменной окружения NEXT_PUBLIC_SITE_URL. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://v3xd3v.github.io").replace(/\/+$/, ""),
 
   contacts: {
     /** Имя пользователя в Telegram, без @ и без https://t.me/ */
