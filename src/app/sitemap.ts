@@ -3,6 +3,8 @@ import { siteConfig } from "@/config/site";
 import { localizedPath, locales } from "@/lib/i18n";
 import { languageAlternates } from "@/lib/metadata";
 import { getProjects } from "@/lib/projects";
+export const dynamic = "force-static";
+
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Демо-проекты не должны попадать в поиск.
